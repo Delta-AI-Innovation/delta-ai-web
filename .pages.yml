@@ -80,7 +80,7 @@ content:
       - name: icon
         label: Icon
         type: select
-        options: { values: [ai, apps, payments, modernize, systems, calendar, shield, chart, cloud] }
+        options: { values: [ai, apps, payments, modernize, systems, calendar, shield, chart, cloud, megaphone] }
       - { name: tags, label: Tags (max 4), type: string, list: true }
       - { name: order, label: Order, type: number }
       - { name: featured, label: Highlight card, type: boolean }

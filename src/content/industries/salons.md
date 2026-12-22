@@ -18,6 +18,6 @@ solutions:
     text: Answers prices, timings and availability instantly — even when your team is busy.
   - title: Owner dashboard
     text: Daily visits, revenue and staff performance on one screen, on your phone.
-services: [booking-queue-saas, ai-automation, payment-integrations]
+services: [booking-queue-saas, ai-automation, payment-integrations, digital-marketing]
 work: salon-token
 ---

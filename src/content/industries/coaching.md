@@ -18,5 +18,5 @@ solutions:
     text: Mark attendance in seconds and share updates with parents on WhatsApp.
   - title: 24×7 AI assistant
     text: Answers course, batch and fee questions on your website and WhatsApp, day and night.
-services: [business-systems, payment-integrations, ai-automation, web-mobile-apps]
+services: [business-systems, payment-integrations, ai-automation, web-mobile-apps, digital-marketing]
 ---

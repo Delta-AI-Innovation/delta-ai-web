@@ -18,5 +18,5 @@ solutions:
     text: Answers price and availability questions instantly and sends customers to checkout.
   - title: Daily reconciliation
     text: Payments matched to orders automatically, with a clear end-of-day report.
-services: [payment-integrations, business-systems, ai-automation, web-mobile-apps]
+services: [payment-integrations, business-systems, ai-automation, web-mobile-apps, digital-marketing]
 ---

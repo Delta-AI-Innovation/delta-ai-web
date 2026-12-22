@@ -2,6 +2,12 @@
 
 All notable changes to [deltaaiinnovation.in](https://deltaaiinnovation.in).
 
+## Unreleased
+
+### ✦ Added
+- **Digital Marketing service** — a page for SEO, Google and Meta ads, social media and WhatsApp campaigns, linked from the home page, footer, contact form and the salon, retail and coaching pages. Clinics are left out on purpose: medical advertising rules limit them to factual details
+- Two FAQs, on digital marketing and ad budgets, which the website chat and WhatsApp assistant also answer from
+
 ## v1.0.0 — Delta AI goes live (October 2026)
 
 ### ✦ Added

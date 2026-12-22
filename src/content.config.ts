@@ -11,7 +11,7 @@ import { defineCollection } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-export const ICONS = ['ai', 'apps', 'payments', 'modernize', 'systems', 'calendar', 'shield', 'chart', 'cloud'] as const;
+export const ICONS = ['ai', 'apps', 'payments', 'modernize', 'systems', 'calendar', 'shield', 'chart', 'cloud', 'megaphone'] as const;
 
 const seo = z
   .object({
