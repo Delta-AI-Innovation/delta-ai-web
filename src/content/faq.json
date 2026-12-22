@@ -52,5 +52,17 @@
     "question": "What happens after the free month of changes?",
     "answer": "You can stay on a care plan for updates and support, or take full control yourself — everything is already in your name, and we hand over the code and logins.",
     "order": 9
+  },
+  {
+    "id": "digital-marketing",
+    "question": "Do you do digital marketing too?",
+    "answer": "Yes. We handle SEO, Google Business Profile, Google and Meta ads, social media and WhatsApp campaigns, on their own or alongside a website or app we build for you. We fix the monthly price in writing after a free call. We don't promise a fixed position on Google, because nobody can guarantee that. For clinics and hospitals we only help publish factual details, because medical advertising rules don't allow seeking patients through ads.",
+    "order": 10
+  },
+  {
+    "id": "ad-budget",
+    "question": "Is the ad budget included in the marketing fee?",
+    "answer": "No. Our fee covers planning, setting up and running the ads. The ad budget is separate: you pay Google or Meta directly from an ad account in your business name, so you can see exactly what was spent.",
+    "order": 11
   }
 ]

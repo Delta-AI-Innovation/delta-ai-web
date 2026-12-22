@@ -244,10 +244,15 @@ const jsonLd = [
     font-size: 14px;
     font-weight: 500;
   }
+  /* Flex, not grid: a last row with fewer cards stretches to fill the width. */
   .grid {
     margin-top: 18px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 16px;
+  }
+  .grid > :global(*) {
+    flex: 1 1 280px;
+    min-width: 0;
   }
 </style>
