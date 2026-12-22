@@ -30,4 +30,4 @@ Ads can bring enquiries soon after they go live. SEO is slower: Google says it t
 
 ## Clinics and hospitals
 
-Medical advertising rules in India don't allow seeking patients through ads. For clinics and hospitals we only help publish factual details, such as services, location, contact details and charges.
+Medical advertising rules in India don't allow seeking patients through ads. For clinics and hospitals we only help publish factual details, such as services, location, contact details and charges. We don't run ads, offers or promotional posts for them.
