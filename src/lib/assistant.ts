@@ -42,7 +42,7 @@ async function knowledge() {
   lines.push(
     `COMPANY: ${site.legalName} (brand "${site.name}"), ${site.description} Based in ${site.contact.city}; works with clients across India, remotely.`,
     `Founded ${site.foundingYear}. MSME (Udyam) registered${site.udyam ? `: ${site.udyam}` : ""}. Team: ${site.team.intro}`,
-    `CONTACT: email ${site.contact.email}; contact form at ${SITE_URL}/#contact. ${site.contact.replyPromise}${site.contact.phone ? ` Phone ${site.contact.phone}.` : ""}${site.contact.whatsapp ? ` WhatsApp +${site.contact.whatsapp}.` : ""}`,
+    `CONTACT: email ${site.contact.email}; contact form at ${SITE_URL}/contact. ${site.contact.replyPromise}${site.contact.phone ? ` Phone ${site.contact.phone}.` : ""}${site.contact.whatsapp ? ` WhatsApp +${site.contact.whatsapp}.` : ""}`,
     `PRINCIPLES: clients own their code, domain and cloud accounts (no lock-in); security built in from day one; mobile-first, UPI-ready, WhatsApp where customers are.`,
   );
   lines.push("SERVICES:");
@@ -66,7 +66,7 @@ async function knowledge() {
     );
   }
   lines.push(
-    `STARTER PACKAGES (${SITE_URL}/#pricing — published STARTING prices, GST extra; the final price is fixed in writing after a free call; third-party charges like Meta/WhatsApp, domain, SMS and payment gateway are billed at actuals):`,
+    `STARTER PACKAGES (${SITE_URL}/pricing — published STARTING prices, GST extra; the final price is fixed in writing after a free call; third-party charges like Meta/WhatsApp, domain, SMS and payment gateway are billed at actuals):`,
   );
   for (const p of packages.sort(byOrder)) {
     lines.push(
@@ -74,7 +74,7 @@ async function knowledge() {
     );
   }
   lines.push(
-    "SUPPORT & CARE PLANS (after launch; starting prices, GST extra):",
+    `SUPPORT & CARE PLANS (${SITE_URL}/pricing#support — after launch; starting prices, GST extra):`,
   );
   for (const p of plans.sort(byOrder)) {
     lines.push(
@@ -87,7 +87,7 @@ async function knowledge() {
       .map((p) => `${p.data.title} — ${p.data.text}`)
       .join(" → ")}`,
   );
-  lines.push("FAQ:");
+  lines.push(`FAQ (${SITE_URL}/faq):`);
   for (const q of faq.sort(byOrder))
     lines.push(`- Q: ${q.data.question} A: ${q.data.answer}`);
   lines.push(

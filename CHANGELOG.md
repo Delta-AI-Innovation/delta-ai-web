@@ -8,12 +8,14 @@ All notable changes to [deltaaiinnovation.in](https://deltaaiinnovation.in).
 - **Digital Marketing service** — a page for SEO, Google and Meta ads, social media and WhatsApp campaigns, linked from the home page, footer, contact form and the salon, retail and coaching pages. Clinics are left out on purpose: medical advertising rules limit them to factual details
 - Two FAQs, on digital marketing and ad budgets, which the website chat and WhatsApp assistant also answer from
 - **A page for each open role** — with the details, the perks and the application form with that role already chosen. Google for Jobs asks for one page per job, so the job data moved there from the careers list
+- **Pricing, contact and FAQ pages** — `/pricing` adds how work outside a package is priced, `/contact` adds what happens after you write, and `/faq` shows every answer open, each with its own address such as `/faq#payment`. The menu, buttons, chat and WhatsApp assistant point to them. The home page sections stay, so old links still work
 
 ### ✦ Changed
 - **Fuller service pages** — each page now explains how the service works, what it costs and what customers ask. Package prices come from `packages.json`, so they always match the home page
 - Legacy Modernization shows Microsoft's current .NET support dates
 - **Clearer home heading and page titles** — the heading now says what we build and for whom, and the titles of 11 pages say what is on the page. The typed word no longer changes the page text that Google and AI tools read
 - Web & Mobile Apps no longer says marketing sites “rank well”, because nobody can promise a position on Google
+- The data that marks up the common questions for search engines moved from the home page to `/faq`, because Google wants it on one page only
 - **Pages no longer jump while loading** — text first shows in a font the device already has, scaled to the width of ours, and the main font loads earlier
 
 ### ✦ Security

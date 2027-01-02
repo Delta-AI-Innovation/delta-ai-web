@@ -1,0 +1,131 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ContactSection from '@/components/ContactSection.astro';
+import FaqSection from '@/components/FaqSection.astro';
+import PackagesSection from '@/components/PackagesSection.astro';
+import PlansSection from '@/components/PlansSection.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { site } from '@/lib/site';
+
+const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) => a.data.order - b.data.order;
+const packages = (await getCollection('packages')).sort(byOrder);
+const plans = (await getCollection('plans')).sort(byOrder);
+const services = (await getCollection('services', ({ data }) => !data.draft && !!data.pricing)).sort(byOrder);
+const questions = (await getCollection('faq', ({ id }) => ['timeline', 'payment', 'invoice', 'after-launch'].includes(id))).sort(byOrder);
+
+/** "₹1,499" → 1499. "Custom" has no number, so that plan stays out of the price data. */
+const amount = (text: string) => Number(text.replace(/\D/g, ''));
+const price = (text: string, monthly: boolean) => ({
+  '@type': 'UnitPriceSpecification',
+  minPrice: amount(text),
+  priceCurrency: 'INR',
+  valueAddedTaxIncluded: false,
+  ...(monthly && { unitCode: 'MON' }),
+});
+const offers = [
+  ...packages.map(({ data: p }) => ({
+    name: p.name,
+    category: 'Starter package',
+    description: p.blurb,
+    priceSpecification: [price(p.price, false), ...(p.monthly ? [price(p.monthly, true)] : [])],
+  })),
+  ...plans
+    .filter(({ data: p }) => amount(p.price) > 0)
+    .map(({ data: p }) => ({ name: p.name, category: 'Support plan', description: p.blurb, priceSpecification: [price(p.price, !!p.period)] })),
+];
+const jsonLd = [
+  {
+    '@type': 'OfferCatalog',
+    name: `${site.name} prices`,
+    url: new URL('/pricing', Astro.site).href,
+    itemListElement: offers.map((offer) => ({
+      '@type': 'Offer',
+      ...offer,
+      areaServed: 'IN',
+      seller: { '@id': new URL('/#organization', Astro.site).href },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Website, AI WhatsApp & Booking System Prices"
+  description={`${packages.map(({ data: p }) => `${p.name} from ${p.price}${p.monthly ? ` ${p.monthly}` : ''}. `).join('')}GST extra.`}
+  jsonLd={jsonLd}
+>
+  <div class="wrap crumbs">
+    <Breadcrumbs items={[{ name: 'Pricing', href: '/pricing' }]} />
+  </div>
+  <PackagesSection as="h1" before="Clear prices for websites, AI assistants and" accent="booking systems." />
+
+  <section class="section wrap" aria-labelledby="custom-title">
+    <SectionHeading id="custom-title" eyebrow="Custom work" before="Need more than a package?" accent="You get a written quote." center />
+    <dl class="glass rows">
+      {
+        services.map((s) => (
+          <div>
+            <dt>
+              <a href={`/services/${s.id}`}>{s.data.title}</a>
+            </dt>
+            <dd>{s.data.pricing}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <PlansSection />
+  <FaqSection items={questions} before="Price questions," />
+  <p class="all"><a href="/faq">See all questions and answers</a></p>
+  <ContactSection />
+</BaseLayout>
+
+<style>
+  .crumbs {
+    padding-top: clamp(40px, 7vw, 72px);
+  }
+  .crumbs + :global(.section) {
+    padding-top: 0;
+  }
+  .rows {
+    margin: 48px auto 0;
+    max-width: 920px;
+    padding: 8px 24px;
+  }
+  .rows div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 4px 24px;
+    padding: 18px 0;
+    border-top: 1px solid rgba(var(--fg-rgb), 0.07);
+  }
+  .rows div:first-child {
+    border-top: 0;
+  }
+  dt {
+    font-weight: 500;
+  }
+  dt a {
+    color: var(--text);
+    text-underline-offset: 4px;
+  }
+  dt a:hover {
+    color: var(--mint);
+  }
+  dd {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .all {
+    text-align: center;
+  }
+  .all a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

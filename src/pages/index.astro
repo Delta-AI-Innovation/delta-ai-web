@@ -39,14 +39,6 @@ const jsonLd = [
       name: s.data.title,
     })),
   },
-  {
-    '@type': 'FAQPage',
-    mainEntity: faq.map((q) => ({
-      '@type': 'Question',
-      name: q.data.question,
-      acceptedAnswer: { '@type': 'Answer', text: q.data.answer },
-    })),
-  },
 ];
 ---
 

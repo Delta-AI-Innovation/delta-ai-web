@@ -49,7 +49,7 @@ const jsonLd = [
       <h1>{d.title}</h1>
       <p class="lead">{d.summary}</p>
       <div class="ctas">
-        <a href={`/?service=${service.id}#contact`} class="btn btn--primary">Discuss your project<Icon name="arrow" size={18} strokeWidth={2} /></a>
+        <a href={`/contact?service=${service.id}`} class="btn btn--primary">Discuss your project<Icon name="arrow" size={18} strokeWidth={2} /></a>
       </div>
     </header>
 
@@ -67,7 +67,7 @@ const jsonLd = [
                   </p>
                   {p.delivery && <p>{p.delivery}</p>}
                   <p class="fine">GST is extra. Charges from other companies (WhatsApp, domain, SMS, payment gateway) are also extra, at actual cost.</p>
-                  <a href="/#pricing">See what’s included</a>
+                  <a href="/pricing">See what’s included</a>
                 </div>
               ))}
               {d.pricing && <p>{d.pricing}</p>}

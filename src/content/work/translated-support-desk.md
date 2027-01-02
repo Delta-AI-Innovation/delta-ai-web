@@ -38,4 +38,4 @@ Indian businesses serve customers in many languages, but support teams usually w
 
 ## Status
 
-Working product in pilot. [Talk to us](/?service=ai-automation#contact) if you'd like to try it with your support team.
+Working product in pilot. [Talk to us](/contact?service=ai-automation) if you'd like to try it with your support team.

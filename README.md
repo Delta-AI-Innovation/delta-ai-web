@@ -17,7 +17,7 @@ WhatsApp AI assistants, booking systems and business software for Indian busines
 
 Astro 7 · TypeScript · Cloudflare Workers · Workers AI · D1 · WhatsApp Cloud API
 
-[**Visit the site**](https://deltaaiinnovation.in) · [Prices](https://deltaaiinnovation.in/#pricing) · [Our work](https://deltaaiinnovation.in/work) · [Run and deploy](docs/DEPLOY.md) · [What changed](CHANGELOG.md)
+[**Visit the site**](https://deltaaiinnovation.in) · [Prices](https://deltaaiinnovation.in/pricing) · [Our work](https://deltaaiinnovation.in/work) · [Run and deploy](docs/DEPLOY.md) · [What changed](CHANGELOG.md)
 
 </div>
 
@@ -113,8 +113,8 @@ src/
 ├─ components/         ← sections: Hero, Packages, ChatWidget, AiDemo, StorySection …
 ├─ pages/
 │  ├─ api/             ← contact · chat · extract · whatsapp (Worker endpoints)
-│  ├─ services/  industries/  work/   ← one page per content file
-│  └─ about · careers · partners · privacy · terms
+│  ├─ services/  industries/  work/  careers/   ← one page per service, industry, project and open role
+│  └─ about · contact · faq · partners · pricing · privacy · terms
 ├─ lib/                ← site settings, shared AI assistant, WhatsApp helpers
 └─ styles/global.css   ← design tokens (colours, type, radii)
 migrations/            ← D1 schema

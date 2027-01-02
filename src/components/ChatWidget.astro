@@ -145,7 +145,7 @@ const suggestions = ['What can you build for my business?', 'How much does a pro
 
     /** Render text safely: plain text with links for our own pages, emails and URLs. */
     const linkify = (el: HTMLElement, text: string) => {
-      const re = /(https?:\/\/[^\s)]+|[\w.+-]+@[\w-]+\.[\w.]+|\/(?:careers(?:\/[\w-]+)?|partners|work|industries(?:\/[\w-]+)?|services(?:\/[\w-]+)?|about|#contact|#pricing))/g;
+      const re = /(https?:\/\/[^\s)]+|[\w.+-]+@[\w-]+\.[\w.]+|\/(?:careers(?:\/[\w-]+)?|partners|work|industries(?:\/[\w-]+)?|services(?:\/[\w-]+)?|about|pricing|contact|faq|#contact|#pricing))/g;
       let last = 0;
       for (const m of text.matchAll(re)) {
         const i = m.index ?? 0;
@@ -258,7 +258,7 @@ const suggestions = ['What can you build for my business?', 'How much does a pro
         } catch {
           /* storage unavailable: the form simply starts empty */
         }
-        location.href = '/#contact';
+        location.href = '/contact';
       }
     });
   }

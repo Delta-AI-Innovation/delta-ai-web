@@ -3,6 +3,14 @@ import { getCollection } from 'astro:content';
 import { site } from '@/lib/site';
 import Icon from './Icon.astro';
 
+interface Props {
+  /** 'h1' on /contact, where this is the page's main heading. */
+  as?: 'h1' | 'h2';
+  before?: string;
+  accent?: string;
+}
+const { as: Heading = 'h2', before = 'Have an idea?', accent = 'Let’s build it.' } = Astro.props;
+
 const services = (await getCollection('services', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 // The form always posts to /api/contact, which saves the lead and emails it to us.
 // Adding a Turnstile site key later switches on Cloudflare's extra bot check.
@@ -15,7 +23,7 @@ const whatsapp = site.contact.whatsapp;
 <section id="contact" class="section wrap" aria-labelledby="contact-title">
   <div class="box">
     <div class="intro">
-      <h2 id="contact-title" class="h2">Have an idea? <span class="accent accent--mint">Let’s build it.</span></h2>
+      <Heading id="contact-title" class="h2">{before}{' '}<span class="accent accent--mint">{accent}</span></Heading>
       <p class="lead">{site.contact.replyPromise}</p>
       <ul class="direct">
         <li>

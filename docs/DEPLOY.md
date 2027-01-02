@@ -11,8 +11,8 @@ Everything you need to run the site locally, change its content and deploy it on
 | Add a service | Copy any file in `src/content/services/`, rename it, edit. Its page, menu link, footer link, sitemap entry and SEO tags appear automatically. |
 | Hide a service without deleting it | Set `draft: true` |
 | A case study | `src/content/work/<name>.md` (add `metrics` once you have real numbers; add `cover: ./screenshot.png` to show a screenshot) |
-| Starter packages and prices | `packages.json` |
-| Support plans, process steps, security list, FAQ | `plans.json`, `process.json`, `security.json`, `faq.json` |
+| Starter packages and prices (home page and /pricing) | `packages.json` |
+| Support plans, process steps, security list, FAQ | `plans.json`, `process.json`, `security.json`, `faq.json` (each FAQ `id` is its address on /faq, so keep it once it is live) |
 | Open roles. Each one gets its own page under /careers | `jobs.json` (set `open` to `false` to take a role offline) |
 | An industry page | `src/content/industries/<name>.md` |
 | Colours or fonts | `:root` block at the top of `src/styles/global.css` |

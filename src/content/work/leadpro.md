@@ -40,4 +40,4 @@ Leads arrive from ads, calls, walk-ins and WhatsApp. Without one system, some ar
 
 ## Status
 
-In active development. [Get in touch](/?service=business-systems#contact) to join the early-access group.
+In active development. [Get in touch](/contact?service=business-systems) to join the early-access group.

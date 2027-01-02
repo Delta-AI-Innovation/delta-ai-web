@@ -17,7 +17,7 @@ const industries = (await getCollection('industries', ({ data }) => !data.draft)
     <div class="grid">
       {industries.map((i) => <IndustryCard industry={i} />)}
     </div>
-    <p class="muted note">Don’t see your industry? <a href="/#contact">Tell us how your business works</a> — most of what we build adapts easily.</p>
+    <p class="muted note">Don’t see your industry? <a href="/contact">Tell us how your business works</a> — most of what we build adapts easily.</p>
   </div>
   <ContactSection />
 </BaseLayout>

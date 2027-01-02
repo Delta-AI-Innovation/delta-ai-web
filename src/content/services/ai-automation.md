@@ -13,7 +13,7 @@ deliverables:
 idealFor:
   - Teams answering the same customer questions every day
   - Businesses buried in PDFs, forms and manual data entry
-pricing: This package covers the WhatsApp assistant. Bookings, a website assistant, document reading and custom AI agents are quoted after a free call.
+pricing: The package covers the WhatsApp assistant. Bookings, a website assistant, document reading and custom AI agents are quoted after a free call.
 faqs:
   - question: Which languages does the assistant speak?
     answer: English, Hindi and Hinglish. It replies in the language your customer used.

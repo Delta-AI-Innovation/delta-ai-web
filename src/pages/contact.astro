@@ -1,0 +1,129 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ContactSection from '@/components/ContactSection.astro';
+import { site } from '@/lib/site';
+
+const { email, phone, replyPromise, city } = site.contact;
+const url = new URL('/contact', Astro.site).href;
+
+const next = [
+  { title: 'A free call', text: 'We talk about your business and what you need.' },
+  { title: 'A clear price', text: 'You get a fixed-scope proposal, so you know the total before any work starts.' },
+  { title: 'Everything in your name', text: 'The code, the domain and the cloud accounts are yours from day one.' },
+];
+const links = [
+  { href: '/pricing', label: 'Packages and prices' },
+  { href: '/faq', label: 'Common questions' },
+  { href: '/careers', label: 'Jobs and internships' },
+  { href: '/partners', label: 'Partner programme' },
+];
+
+const jsonLd = [
+  {
+    '@type': 'ContactPage',
+    name: `Contact ${site.name}`,
+    url,
+    mainEntity: {
+      '@type': 'Organization',
+      '@id': new URL('/#organization', Astro.site).href,
+      contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email, ...(phone && { telephone: phone }), areaServed: 'IN', url },
+    },
+  },
+];
+---
+
+<BaseLayout
+  title="Contact Us for a Free Consultation"
+  description={`${phone ? `Call or WhatsApp ${phone}, or email` : 'Email'} ${email}. ${replyPromise}`}
+  jsonLd={jsonLd}
+>
+  <div class="wrap crumbs">
+    <Breadcrumbs items={[{ name: 'Contact', href: '/contact' }]} />
+  </div>
+  <ContactSection as="h1" before="Talk to us about" accent="your project." />
+
+  <div class="wrap more">
+    <h2 class="eyebrow">What happens next</h2>
+    <ol class="cards">
+      {
+        next.map((s, i) => (
+          <li class="glass card">
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.title}</h3>
+            <p class="muted">{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="cards">
+      <section class="glass card">
+        <h2 class="eyebrow">Where we are</h2>
+        <p class="muted">
+          {site.legalName}<br />
+          {site.area || city}
+        </p>
+        <p class="muted">We work with clients across India.</p>
+      </section>
+      <section class="glass card">
+        <h2 class="eyebrow">Looking for something else?</h2>
+        <ul>
+          {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .crumbs {
+    padding-top: clamp(40px, 7vw, 72px);
+  }
+  .crumbs + :global(.section) {
+    padding-top: 0;
+  }
+  .more {
+    padding-block: 40px clamp(56px, 8vw, 96px);
+  }
+  .cards {
+    margin-top: 20px;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 14px;
+  }
+  div.cards {
+    margin-top: 14px;
+  }
+  .card {
+    padding: 24px;
+  }
+  .num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--mint);
+  }
+  h3 {
+    margin-top: 12px;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+  .card p {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .card ul {
+    margin-top: 4px;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    column-gap: 16px;
+  }
+  .card ul a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 15px;
+  }
+</style>

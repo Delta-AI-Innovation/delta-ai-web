@@ -39,12 +39,12 @@ const plans = (await getCollection('plans')).sort((a, b) => a.data.order - b.dat
                 <Icon name="whatsapp" size={18} strokeWidth={2} /> {p.data.cta}
               </a>
             ) : (
-              <a href={`/?plan=${p.id}#contact`} class:list={['btn', 'btn--block', p.data.highlighted ? 'btn--primary' : 'btn--ghost']}>
+              <a href={`/contact?plan=${p.id}`} class:list={['btn', 'btn--block', p.data.highlighted ? 'btn--primary' : 'btn--ghost']}>
                 {p.data.cta}
               </a>
             )}
             {waLink() && (
-              <a href={`/?plan=${p.id}#contact`} class="alt">
+              <a href={`/contact?plan=${p.id}`} class="alt">
                 or send your details
               </a>
             )}

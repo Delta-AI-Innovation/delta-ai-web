@@ -41,4 +41,4 @@ At busy hours, diners wait to get a menu, wait to order and wait again for the b
 
 ## Status
 
-Production-ready and available for restaurants and cafés. [Ask us for a demo](/?service=web-mobile-apps#contact).
+Production-ready and available for restaurants and cafés. [Ask us for a demo](/contact?service=web-mobile-apps).

@@ -4,21 +4,30 @@ import SectionHeading from './SectionHeading.astro';
 import Icon from './Icon.astro';
 import { waLink } from '@/lib/whatsapp';
 
+interface Props {
+  /** 'h1' on /pricing, where this is the page's main heading. */
+  as?: 'h1' | 'h2';
+  before?: string;
+  accent?: string;
+}
+const { as = 'h2', before = 'Clear prices.', accent = 'No surprises.' } = Astro.props;
+const Name = as === 'h1' ? 'h2' : 'h3';
+
 const packages = (await getCollection('packages')).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <section id="pricing" class="section wrap" aria-labelledby="pricing-title">
-  <SectionHeading id="pricing-title" eyebrow="Packages & pricing" before="Clear prices." accent="No surprises." center />
+  <SectionHeading as={as} id="pricing-title" eyebrow="Packages & pricing" before={before} accent={accent} center />
   <p class="lead">Starting prices for small businesses. We fix the final price in writing after a free call — bigger or custom projects are quoted separately.</p>
   <div class="grid">
     {
       packages.map((p) => {
         const wa = waLink(`Hi Delta AI! I'm interested in the ${p.data.name} package (from ${p.data.price}). Can we talk?`);
-        const form = `/?service=${p.data.service}#contact`;
+        const form = `/contact?service=${p.data.service}`;
         return (
           <article class:list={['glass', 'plan', { hot: p.data.highlighted }]}>
             {p.data.badge && <span class="chip chip--mint badge">{p.data.badge}</span>}
-            <h3>{p.data.name}</h3>
+            <Name class="name">{p.data.name}</Name>
             <p class="muted blurb">{p.data.blurb}</p>
             <p class="from">Starting from</p>
             <p class="price">
@@ -93,12 +102,12 @@ const packages = (await getCollection('packages')).sort((a, b) => a.data.order -
     top: 20px;
     right: 20px;
   }
-  h3 {
+  .name {
     font-size: 18px;
     letter-spacing: -0.01em;
     padding-right: 110px;
   }
-  .plan:not(.hot) h3 {
+  .plan:not(.hot) .name {
     padding-right: 0;
   }
   .blurb {

@@ -60,4 +60,4 @@ Two examples where nobody has to install anything:
 
 ## You own all of it
 
-The code, the domain and the cloud accounts are in your name from day one. After launch you can take a [care plan](/#support) or run everything yourself. We hand over the code and the logins.
+The code, the domain and the cloud accounts are in your name from day one. After launch you can take a [care plan](/pricing#support) or run everything yourself. We hand over the code and the logins.

@@ -32,7 +32,7 @@ const services = defineCollection({
     featured: z.boolean().default(false),
     deliverables: z.array(z.string()).default([]),
     idealFor: z.array(z.string()).default([]),
-    /** Extra line in the "Price" box. Package prices are added from packages.json. */
+    /** How work outside a package is priced, on the service page and /pricing. Package prices come from packages.json. */
     pricing: z.string().optional(),
     /** Common questions at the end of the page. */
     faqs: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
@@ -74,7 +74,7 @@ const work = defineCollection({
   }),
 });
 
-/** Support / care plans shown on the home page. */
+/** Support / care plans, on the home page and /pricing. */
 const plans = defineCollection({
   loader: file('./src/content/plans.json'),
   schema: z.object({
@@ -90,7 +90,7 @@ const plans = defineCollection({
   }),
 });
 
-/** Fixed-scope starter packages with "starting from" prices, shown on the home page. */
+/** Fixed-scope starter packages with "starting from" prices, on the home page and /pricing. */
 const packages = defineCollection({
   loader: file('./src/content/packages.json'),
   schema: z.object({
@@ -133,7 +133,7 @@ const security = defineCollection({
   }),
 });
 
-/** Frequently asked questions (also published as FAQ rich results). */
+/** Frequently asked questions, on the home page and /faq. Each id is its address on /faq, e.g. /faq#cost. */
 const faq = defineCollection({
   loader: file('./src/content/faq.json'),
   schema: z.object({

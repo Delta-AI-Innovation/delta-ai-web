@@ -6,7 +6,7 @@ const nav = [
   { href: '/services', label: 'Services' },
   { href: '/industries', label: 'Industries' },
   { href: '/work', label: 'Work' },
-  { href: '/#pricing', label: 'Pricing' },
+  { href: '/pricing', label: 'Pricing' },
   { href: '/about', label: 'About' },
   { href: '/careers', label: 'Careers' },
 ];
@@ -32,7 +32,7 @@ const path = Astro.url.pathname.replace(/\.html$/, '');
         <Icon name="sun" size={18} strokeWidth={2} class="i-sun" />
         <Icon name="moon" size={18} strokeWidth={2} class="i-moon" />
       </button>
-      <a href="/#contact" class="btn btn--primary btn--sm cta">Start a project</a>
+      <a href="/contact" class="btn btn--primary btn--sm cta">Start a project</a>
 
     <!-- Mobile menu: pure HTML <details>, works with JavaScript off. -->
     <details class="mobile">
@@ -50,7 +50,7 @@ const path = Astro.url.pathname.replace(/\.html$/, '');
             ))
           }
         </ul>
-        <a href="/#contact" class="btn btn--primary btn--block">Start a project</a>
+        <a href="/contact" class="btn btn--primary btn--block">Start a project</a>
       </div>
     </details>
     </div>
