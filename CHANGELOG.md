@@ -11,6 +11,7 @@ All notable changes to [deltaaiinnovation.in](https://deltaaiinnovation.in).
 ### ✦ Changed
 - **Fuller service pages** — each page now explains how the service works, what it costs and what customers ask. Package prices come from `packages.json`, so they always match the home page
 - Legacy Modernization shows Microsoft's current .NET support dates
+- **Clearer home heading and page titles** — the heading now says what we build and for whom, and the titles of 11 pages say what is on the page. The typed word no longer changes the page text that Google and AI tools read
 - Web & Mobile Apps no longer says marketing sites “rank well”, because nobody can promise a position on Google
 
 ## v1.0.0 — Delta AI goes live (October 2026)

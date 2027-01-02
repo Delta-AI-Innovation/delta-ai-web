@@ -19,4 +19,6 @@ solutions:
   - title: Daily reconciliation
     text: Payments matched to orders automatically, with a clear end-of-day report.
 services: [payment-integrations, business-systems, ai-automation, web-mobile-apps, digital-marketing]
+seo:
+  title: Online Store & Inventory Software for Local Shops
 ---

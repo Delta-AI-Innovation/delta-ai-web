@@ -19,4 +19,6 @@ solutions:
   - title: 24×7 AI assistant
     text: Answers course, batch and fee questions on your website and WhatsApp, day and night.
 services: [business-systems, payment-integrations, ai-automation, web-mobile-apps, digital-marketing]
+seo:
+  title: Coaching Institute Software — Admissions & Fees
 ---

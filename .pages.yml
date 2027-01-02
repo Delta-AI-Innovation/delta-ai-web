@@ -216,3 +216,9 @@ content:
       - { name: services, label: Related service file names, type: string, list: true }
       - { name: work, label: Case study file name (optional), type: string }
       - { name: draft, label: Hide (draft), type: boolean }
+      - name: seo
+        label: SEO
+        type: object
+        fields:
+          - { name: title, label: SEO title (max 70), type: string }
+          - { name: description, label: SEO description (max 170), type: text }

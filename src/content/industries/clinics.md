@@ -19,4 +19,6 @@ solutions:
   - title: Secure patient records
     text: Role-based access, audit logs and consent built in — designed with India's DPDP Act in mind.
 services: [booking-queue-saas, business-systems, ai-automation]
+seo:
+  title: Clinic Appointment & Patient Queue Software
 ---

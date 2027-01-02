@@ -7,6 +7,10 @@ import NeuralField from './NeuralField.astro';
 import { waLink } from '@/lib/whatsapp';
 const { hero, stack } = site;
 
+// The heading shows one word at a time. Google, AI tools and screen readers get all of them, as one plain sentence.
+const allWords = new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(hero.rotate.length ? hero.rotate : [hero.accent]);
+const gap = /^[,.;:!?]/.test(hero.after) ? '' : ' ';
+
 // While any role on /careers is open, the hiring banner replaces the usual announcement.
 const openJobs = await getCollection('jobs', ({ data }) => data.open);
 const announcement =
@@ -36,8 +40,8 @@ const trust = [
     <h1 id="hero-title">
       {hero.before}{' '}
       <span class="accent accent--mint rot" data-words={JSON.stringify(hero.rotate)}>
-        <span class="sr-only">{hero.accent}</span><span class="rot-text" aria-hidden="true">{hero.accent}</span><span class="caret" aria-hidden="true"></span>
-      </span>{hero.after}
+        <span class="sr-only">{allWords}</span><span class="rot-text" aria-hidden="true" data-word={hero.accent}></span><span class="caret" aria-hidden="true"></span>
+      </span>{gap}{hero.after}
     </h1>
     <p class="lead intro">{hero.intro}</p>
     <div class="ctas">
@@ -222,6 +226,14 @@ const trust = [
       width: 100%;
     }
   }
+  /* The changing word has its own line, so nothing around it moves. It is drawn with CSS, so the page text stays the same while it types. */
+  .rot {
+    display: block;
+    white-space: nowrap;
+  }
+  .rot-text::before {
+    content: attr(data-word);
+  }
   .caret {
     display: none;
     width: 0.06em;
@@ -250,7 +262,7 @@ const trust = [
 </style>
 
 <script>
-  // Type out the hero's accent word: thinks → talks → sells → scales.
+  // Type out the words in the heading, one after another.
   const rot = document.querySelector<HTMLElement>('.rot');
   const out = rot?.querySelector<HTMLElement>('.rot-text');
   const words: string[] = rot ? JSON.parse(rot.dataset.words || '[]') : [];
@@ -261,14 +273,14 @@ const trust = [
     const run = async () => {
       for (;;) {
         await wait(2400);
-        const word = out.textContent ?? '';
+        const word = out.dataset.word ?? '';
         for (let n = word.length; n > 0; n--) {
-          out.textContent = word.slice(0, n - 1);
+          out.dataset.word = word.slice(0, n - 1);
           await wait(45);
         }
         i = (i + 1) % words.length;
         for (let n = 1; n <= words[i].length; n++) {
-          out.textContent = words[i].slice(0, n);
+          out.dataset.word = words[i].slice(0, n);
           await wait(85);
         }
       }
