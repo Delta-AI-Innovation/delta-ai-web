@@ -1,27 +1,23 @@
 <div align="center">
 
 <a href="https://deltaaiinnovation.in">
-  <img src=".github/assets/banner.svg" alt="Delta AI — software that thinks, ships and stays secure" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/cover-dark.svg">
+  <img src=".github/assets/cover-light.svg" width="100%" alt="Delta AI: the website, and an AI front desk in English, Hindi and Hinglish. An island with a striped lighthouse and a small front office.">
+</picture>
 </a>
 
-<br />
+<br>
+<br>
 
-**The website and AI front desk of [Delta AI Innovation](https://deltaaiinnovation.in)** — WhatsApp AI assistants, booking systems and business software for Indian businesses.
+**The website and AI front desk of Delta AI Innovation.**<br>
+WhatsApp AI assistants, booking systems and business software for Indian businesses.
 
-<br />
+[![Checks on GitHub](https://github.com/Delta-AI-Innovation/delta-ai-web/actions/workflows/ci.yml/badge.svg)](https://github.com/Delta-AI-Innovation/delta-ai-web/actions/workflows/ci.yml)
 
-[![Live site](https://img.shields.io/badge/live-deltaaiinnovation.in-5ff2c0?style=for-the-badge&labelColor=0b1117)](https://deltaaiinnovation.in)
-[![Version](https://img.shields.io/badge/version-1.0.0-9fb0ff?style=for-the-badge&labelColor=0b1117)](CHANGELOG.md)
-[![CI](https://img.shields.io/github/actions/workflow/status/A-nkitPandey/delta-ai-web/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=0b1117)](https://github.com/A-nkitPandey/delta-ai-web/actions/workflows/ci.yml)
+Astro 7 · TypeScript · Cloudflare Workers · Workers AI · D1 · WhatsApp Cloud API
 
-![Astro](https://img.shields.io/badge/Astro_7-0b1117?style=flat-square&logo=astro&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-0b1117?style=flat-square&logo=typescript&logoColor=3178c6)
-![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-0b1117?style=flat-square&logo=cloudflare&logoColor=f38020)
-![Workers AI](https://img.shields.io/badge/Workers_AI-0b1117?style=flat-square&logo=cloudflare&logoColor=f38020)
-![D1](https://img.shields.io/badge/D1_SQLite-0b1117?style=flat-square&logo=sqlite&logoColor=5ff2c0)
-![WhatsApp](https://img.shields.io/badge/WhatsApp_Cloud_API-0b1117?style=flat-square&logo=whatsapp&logoColor=25d366)
-
-[**Visit the site**](https://deltaaiinnovation.in) &nbsp;·&nbsp; [Pricing](https://deltaaiinnovation.in/#pricing) &nbsp;·&nbsp; [Our work](https://deltaaiinnovation.in/work) &nbsp;·&nbsp; [Run & deploy guide](docs/DEPLOY.md) &nbsp;·&nbsp; [Changelog](CHANGELOG.md)
+[**Visit the site**](https://deltaaiinnovation.in) · [Prices](https://deltaaiinnovation.in/#pricing) · [Our work](https://deltaaiinnovation.in/work) · [Run and deploy](docs/DEPLOY.md) · [What changed](CHANGELOG.md)
 
 </div>
 
@@ -151,6 +147,13 @@ Found a vulnerability? Please read **[SECURITY.md](SECURITY.md)** and report it 
 ## ✦ License
 
 © 2026 Delta AI Innovation. All rights reserved — see [LICENSE](LICENSE). The code is public so you can read how it's built; please don't reuse the brand, content or design.
+
+<br>
+
+<a href="https://github.com/Delta-AI-Innovation"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/strip-dark.svg">
+  <img src=".github/assets/strip-light.svg" width="100%" alt="Part of Delta AI Innovation">
+</picture></a>
 
 <div align="center">
 <br />
