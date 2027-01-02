@@ -14,6 +14,9 @@ All notable changes to [deltaaiinnovation.in](https://deltaaiinnovation.in).
 - **Clearer home heading and page titles** — the heading now says what we build and for whom, and the titles of 11 pages say what is on the page. The typed word no longer changes the page text that Google and AI tools read
 - Web & Mobile Apps no longer says marketing sites “rank well”, because nobody can promise a position on Google
 
+### ✦ Security
+- **Code packages updated** — all 30 open security warnings are fixed. `package.json` asks for safe versions of `ws`, `css-select` and `css-what` until the tools that use them do so themselves
+
 ## v1.0.0 — Delta AI goes live (October 2026)
 
 ### ✦ Added

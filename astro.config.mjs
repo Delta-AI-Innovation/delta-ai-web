@@ -16,6 +16,9 @@ export default defineConfig({
   adapter: cloudflare({
     // Optimise images at build time: no paid Cloudflare Images binding needed.
     imageService: 'compile',
+    // `npm run build` sets this variable, so building needs no Cloudflare login.
+    // `npm run dev` doesn't, so the AI chat still answers while developing.
+    remoteBindings: process.env.CLOUDFLARE_VITE_FORCE_LOCAL !== 'true',
   }),
   // No sessions needed, so no KV namespace is created.
   session: false,
