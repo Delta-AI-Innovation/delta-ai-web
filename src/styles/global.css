@@ -4,12 +4,13 @@
 
 /* ---------- Stand-in fonts ----------
    Until the web fonts arrive, text shows in a font the device already has: Arial and
-   Times on computers and iPhones, Roboto and Noto Serif on Android. These are scaled to
-   the width of our fonts (measured on this site's own text), so lines don't re-wrap and
-   the page doesn't jump when the web fonts take over. */
+   Times on computers and iPhones, Liberation (same widths) on Linux, Roboto and Noto
+   Serif on Android. These are scaled to the width of our fonts (measured on this site's
+   own text), so lines don't re-wrap and the page doesn't jump when the web
+   fonts take over. */
 @font-face {
   font-family: 'Geist Fallback';
-  src: local('Arial'), local('ArialMT');
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans');
   size-adjust: 101.7%;
   ascent-override: 98.8%;
   descent-override: 29.0%;
@@ -18,7 +19,7 @@
 @font-face {
   font-family: 'Geist Fallback';
   font-weight: 600 900;
-  src: local('Arial Bold'), local('Arial-BoldMT');
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold');
   size-adjust: 99%;
   ascent-override: 101.5%;
   descent-override: 29.8%;
@@ -44,7 +45,7 @@
 @font-face {
   font-family: 'Instrument Serif Fallback';
   font-style: italic;
-  src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT');
+  src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'), local('Liberation Serif Italic'), local('LiberationSerif-Italic');
   size-adjust: 88.4%;
   ascent-override: 112.0%;
   descent-override: 35.1%;
