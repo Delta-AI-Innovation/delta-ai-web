@@ -32,6 +32,10 @@ const services = defineCollection({
     featured: z.boolean().default(false),
     deliverables: z.array(z.string()).default([]),
     idealFor: z.array(z.string()).default([]),
+    /** Extra line in the "Price" box. Package prices are added from packages.json. */
+    pricing: z.string().optional(),
+    /** Common questions at the end of the page. */
+    faqs: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
     draft: z.boolean().default(false),
     seo,
   }),

@@ -1,14 +1,15 @@
 ---
-import type { CollectionEntry } from 'astro:content';
 import SectionHeading from './SectionHeading.astro';
 interface Props {
-  items: CollectionEntry<'faq'>[];
+  items: { data: { question: string; answer: string } }[];
+  before?: string;
+  accent?: string;
 }
-const { items } = Astro.props;
+const { items, before = 'Good questions,', accent = 'straight answers' } = Astro.props;
 ---
 
 <section id="faq" class="section wrap" aria-labelledby="faq-title">
-  <SectionHeading id="faq-title" eyebrow="FAQ" before="Good questions," accent="straight answers" after="." center />
+  <SectionHeading id="faq-title" eyebrow="FAQ" before={before} accent={accent} after="." center />
   <div class="list">
     {
       items.map((q) => (

@@ -4,6 +4,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import Icon from '@/components/Icon.astro';
 import ServiceCard from '@/components/ServiceCard.astro';
+import FaqSection from '@/components/FaqSection.astro';
 import ContactSection from '@/components/ContactSection.astro';
 import { site } from '@/lib/site';
 
@@ -25,6 +26,7 @@ const others = (await getCollection('services', ({ data, id }) => !data.draft &&
 const related = (await getCollection('work', ({ data }) => !data.draft && data.services.includes(service.id))).sort(
   (a, b) => a.data.order - b.data.order,
 );
+const packages = (await getCollection('packages', ({ data }) => data.service === service.id)).sort((a, b) => a.data.order - b.data.order);
 
 const jsonLd = [
   {
@@ -52,8 +54,26 @@ const jsonLd = [
     </header>
 
     <div class="body">
-      <div class="prose"><Content /></div>
       <aside class="side">
+        {
+          (packages.length > 0 || d.pricing) && (
+            <section class="glass box">
+              <h2 class="eyebrow">Price</h2>
+              {packages.map(({ data: p }) => (
+                <div class="package">
+                  <h3>{p.name}</h3>
+                  <p>
+                    From <strong>{p.price}</strong> {p.period} {p.monthly}
+                  </p>
+                  {p.delivery && <p>{p.delivery}</p>}
+                  <p class="fine">GST is extra. Charges from other companies (WhatsApp, domain, SMS, payment gateway) are also extra, at actual cost.</p>
+                  <a href="/#pricing">See what’s included</a>
+                </div>
+              ))}
+              {d.pricing && <p>{d.pricing}</p>}
+            </section>
+          )
+        }
         {
           d.deliverables.length > 0 && (
             <section class="glass box">
@@ -99,8 +119,11 @@ const jsonLd = [
           )
         }
       </aside>
+      <div class="prose"><Content /></div>
     </div>
   </article>
+
+  {d.faqs.length > 0 && <FaqSection items={d.faqs.map((data) => ({ data }))} before="Common" accent="questions" />}
 
   <section class="wrap more" aria-labelledby="more-title">
     <h2 id="more-title" class="eyebrow">More services</h2>
@@ -169,10 +192,39 @@ const jsonLd = [
     display: flex;
     gap: 10px;
   }
+  .box p {
+    margin-top: 10px;
+    font-size: 15px;
+    color: var(--text-2);
+  }
+  .box strong {
+    color: var(--text);
+  }
+  .package {
+    margin-top: 14px;
+  }
+  .package h3 {
+    font-size: 17px;
+  }
+  .package a {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 15px;
+  }
+  .package .fine {
+    font-size: 13px;
+    color: var(--faint);
+  }
   .box :global(.tick) {
     flex: none;
     margin-top: 5px;
     color: var(--mint);
+  }
+  /* From this width the text and the boxes fit side by side: text left, boxes right. On phones the boxes come first. */
+  @media (min-width: 888px) {
+    .side {
+      order: 1;
+    }
   }
   .more {
     padding-top: 96px;
