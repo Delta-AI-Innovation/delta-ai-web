@@ -1,0 +1,214 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ApplySection from '@/components/ApplySection.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Icon from '@/components/Icon.astro';
+import Perks from '@/components/Perks.astro';
+import { perks } from '@/lib/careers';
+import { site } from '@/lib/site';
+
+// Google for Jobs wants one page per job. Closing a job removes its page.
+export async function getStaticPaths() {
+  const jobs = await getCollection('jobs', ({ data }) => data.open);
+  return jobs.map((job) => ({ params: { slug: job.id }, props: { job } }));
+}
+
+interface Props {
+  job: CollectionEntry<'jobs'>;
+}
+const { job } = Astro.props;
+const j = job.data;
+const path = `/careers/${job.id}`;
+const others = (await getCollection('jobs', ({ data, id }) => data.open && id !== job.id)).sort((a, b) => a.data.order - b.data.order);
+
+const inBrief = (d: typeof j) => [d.type, d.location, d.duration, d.stipend].filter(Boolean).join(' · ');
+const posted = new Date(j.datePosted).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const facts = [
+  { label: 'Type', value: j.type },
+  { label: 'Location', value: j.remote ? `${j.location} (India)` : j.location },
+  { label: 'Duration', value: j.duration },
+  { label: 'Stipend', value: j.stipend },
+].filter((f) => f.value);
+
+const employmentType = { 'Full-time': 'FULL_TIME', 'Part-time': 'PART_TIME', Internship: 'INTERN', Contract: 'CONTRACTOR' } as const;
+const list = (items: string[]) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
+const jsonLd = [
+  {
+    '@type': 'JobPosting',
+    title: j.title,
+    url: new URL(path, Astro.site).href,
+    identifier: { '@type': 'PropertyValue', name: site.legalName, value: job.id },
+    description: [
+      `<p>${j.summary}</p>`,
+      list(facts.map((f) => `${f.label}: ${f.value}`)),
+      `<p><strong>What you’ll do</strong></p>${list(j.responsibilities)}`,
+      `<p><strong>What we’re looking for</strong></p>${list(j.requirements)}`,
+      `<p><strong>What you’ll get</strong></p>${list(perks.map((p) => `<strong>${p.title}</strong> ${p.text}`))}`,
+    ].join(''),
+    datePosted: j.datePosted,
+    employmentType: employmentType[j.type],
+    directApply: true,
+    hiringOrganization: {
+      '@type': 'Organization',
+      '@id': new URL('/#organization', Astro.site).href,
+      name: site.legalName,
+      sameAs: new URL('/', Astro.site).href,
+      logo: new URL('/logo.png', Astro.site).href,
+    },
+    ...(j.remote
+      ? { jobLocationType: 'TELECOMMUTE', applicantLocationRequirements: { '@type': 'Country', name: 'India' } }
+      : { jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: 'New Delhi', addressRegion: 'Delhi', addressCountry: 'IN' } } }),
+  },
+];
+---
+
+<BaseLayout
+  title={`${j.title}: ${j.remote ? `Remote ${j.type}` : `${j.type} in ${j.location}`}`}
+  description={`${j.summary} ${inBrief(j)}. Apply in two minutes.`}
+  jsonLd={jsonLd}
+>
+  <div class="wrap page">
+    <Breadcrumbs items={[{ name: 'Careers', href: '/careers' }, { name: j.title, href: path }]} />
+    <header class="head">
+      <p class="eyebrow">Open role</p>
+      <h1>{j.title}</h1>
+      <p class="lead">{j.summary}</p>
+      <dl class="facts">
+        {facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+        <div><dt>Posted</dt><dd><time datetime={j.datePosted}>{posted}</time></dd></div>
+      </dl>
+      <a href="#apply" class="btn btn--primary">Apply for this role<Icon name="arrow" size={18} strokeWidth={2} /></a>
+    </header>
+
+    <div class="cols">
+      {
+        [
+          { title: 'What you’ll do', items: j.responsibilities },
+          { title: 'What we’re looking for', items: j.requirements },
+        ].map((box) => (
+          <section class="glass box">
+            <h2 class="eyebrow">{box.title}</h2>
+            <ul>
+              {box.items.map((x) => (
+                <li>
+                  <Icon name="check" size={16} strokeWidth={2} class="tick" />
+                  {x}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+
+    <Perks />
+
+    <ApplySection role={job.id} />
+
+    {
+      others.length > 0 && (
+        <section class="others" aria-labelledby="others-title">
+          <h2 id="others-title" class="eyebrow">Other open roles</h2>
+          <ul>
+            {others.map((o) => (
+              <li>
+                <a href={`/careers/${o.id}`} class="glass other">
+                  <strong>{o.data.title}</strong>
+                  <span class="muted">{inBrief(o.data)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-top: clamp(40px, 7vw, 72px);
+    padding-bottom: clamp(56px, 8vw, 96px);
+  }
+  .head {
+    max-width: 760px;
+  }
+  h1 {
+    margin-top: 14px;
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: 1.04;
+  }
+  .lead {
+    margin-top: 18px;
+  }
+  .facts {
+    margin: 32px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+    font-size: 15px;
+  }
+  dt {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  dd {
+    margin: 4px 0 0;
+    color: var(--text-2);
+  }
+  .cols {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 14px;
+  }
+  .box {
+    padding: 24px;
+  }
+  .box ul {
+    margin-top: 14px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--text-2);
+  }
+  .box li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .box :global(.tick) {
+    flex: none;
+    margin-top: 4px;
+    color: var(--mint);
+  }
+  .others {
+    margin-top: 72px;
+  }
+  .others ul {
+    margin-top: 20px;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 14px;
+  }
+  .other {
+    height: 100%;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 15px;
+  }
+  .other:hover strong {
+    color: var(--mint);
+  }
+</style>

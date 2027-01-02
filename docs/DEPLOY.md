@@ -13,7 +13,7 @@ Everything you need to run the site locally, change its content and deploy it on
 | A case study | `src/content/work/<name>.md` (add `metrics` once you have real numbers; add `cover: ./screenshot.png` to show a screenshot) |
 | Starter packages and prices | `packages.json` |
 | Support plans, process steps, security list, FAQ | `plans.json`, `process.json`, `security.json`, `faq.json` |
-| Open roles on /careers | `jobs.json` |
+| Open roles. Each one gets its own page under /careers | `jobs.json` (set `open` to `false` to take a role offline) |
 | An industry page | `src/content/industries/<name>.md` |
 | Colours or fonts | `:root` block at the top of `src/styles/global.css` |
 | Privacy / terms | `src/pages/privacy.md`, `src/pages/terms.md` (templates — have a lawyer review) |

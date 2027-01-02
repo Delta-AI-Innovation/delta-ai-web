@@ -97,7 +97,7 @@ async function knowledge() {
     lines.push("- No open roles right now; general applications welcome.");
   for (const j of jobs.sort(byOrder)) {
     lines.push(
-      `- ${j.data.title}: ${j.data.type}, ${j.data.location}${j.data.duration ? `, ${j.data.duration}` : ""}${j.data.stipend ? `, stipend: ${j.data.stipend}` : ""}. ${j.data.summary}`,
+      `- ${j.data.title} (${SITE_URL}/careers/${j.id}): ${j.data.type}, ${j.data.location}${j.data.duration ? `, ${j.data.duration}` : ""}${j.data.stipend ? `, stipend: ${j.data.stipend}` : ""}. ${j.data.summary}`,
     );
   }
   lines.push(

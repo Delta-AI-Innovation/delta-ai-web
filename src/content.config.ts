@@ -143,7 +143,7 @@ const faq = defineCollection({
   }),
 });
 
-/** Job openings on /careers. Set "open": false to hide a role without deleting it. */
+/** Job openings → /careers and /careers/<id>. Set "open": false to take a role (and its page) offline without deleting it. */
 const jobs = defineCollection({
   loader: file('./src/content/jobs.json'),
   schema: z.object({

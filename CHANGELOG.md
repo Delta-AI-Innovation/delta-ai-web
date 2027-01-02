@@ -7,6 +7,7 @@ All notable changes to [deltaaiinnovation.in](https://deltaaiinnovation.in).
 ### ✦ Added
 - **Digital Marketing service** — a page for SEO, Google and Meta ads, social media and WhatsApp campaigns, linked from the home page, footer, contact form and the salon, retail and coaching pages. Clinics are left out on purpose: medical advertising rules limit them to factual details
 - Two FAQs, on digital marketing and ad budgets, which the website chat and WhatsApp assistant also answer from
+- **A page for each open role** — with the details, the perks and the application form with that role already chosen. Google for Jobs asks for one page per job, so the job data moved there from the careers list
 
 ### ✦ Changed
 - **Fuller service pages** — each page now explains how the service works, what it costs and what customers ask. Package prices come from `packages.json`, so they always match the home page

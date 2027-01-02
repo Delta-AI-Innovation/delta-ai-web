@@ -178,7 +178,7 @@ content:
     format: json
     list: true
     fields:
-      - { name: id, label: ID (lowercase-with-dashes), type: string, required: true }
+      - { name: id, label: "ID (lowercase-with-dashes, used in the page address)", type: string, required: true }
       - { name: title, label: Job title, type: string, required: true }
       - name: type
         label: Type

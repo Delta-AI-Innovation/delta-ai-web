@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+import { perks } from '@/lib/careers';
+---
+
+<h2 class="eyebrow perks-title">What you’ll get</h2>
+<ul class="perks">
+  {
+    perks.map((p) => (
+      <li class="glass perk">
+        <span class="ic">
+          <Icon name={p.icon} size={20} strokeWidth={1.8} />
+        </span>
+        <h3>{p.title}</h3>
+        <p class="muted">{p.text}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .perks {
+    margin-top: 20px;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+    gap: 14px;
+  }
+  .perk {
+    padding: 24px;
+  }
+  .perks-title {
+    margin-top: 48px;
+  }
+  .perk h3 {
+    margin-top: 16px;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+  .perk p {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .ic {
+    display: inline-flex;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    align-items: center;
+    justify-content: center;
+    color: var(--mint);
+    background: rgba(var(--mint-rgb), 0.1);
+    border: 1px solid rgba(var(--mint-rgb), 0.28);
+  }
+</style>
