@@ -86,6 +86,14 @@ content:
       - { name: featured, label: Highlight card, type: boolean }
       - { name: deliverables, label: What you get, type: string, list: true }
       - { name: idealFor, label: Ideal for, type: string, list: true }
+      - { name: pricing, label: Extra line in the Price box (package prices are added by themselves), type: text }
+      - name: faqs
+        label: Common questions
+        type: object
+        list: true
+        fields:
+          - { name: question, label: Question, type: string, required: true }
+          - { name: answer, label: Answer, type: text, required: true }
       - { name: draft, label: Hide (draft), type: boolean }
       - name: seo
         label: SEO

@@ -7,7 +7,7 @@ Everything you need to run the site locally, change its content and deploy it on
 | To change… | Edit |
 |---|---|
 | Company name, hero text, email, phone, WhatsApp, GSTIN, socials, client names | `src/content/site.json` |
-| A service | `src/content/services/<name>.md` |
+| A service, its price note and its common questions | `src/content/services/<name>.md` (package prices come from `packages.json`) |
 | Add a service | Copy any file in `src/content/services/`, rename it, edit. Its page, menu link, footer link, sitemap entry and SEO tags appear automatically. |
 | Hide a service without deleting it | Set `draft: true` |
 | A case study | `src/content/work/<name>.md` (add `metrics` once you have real numbers; add `cover: ./screenshot.png` to show a screenshot) |

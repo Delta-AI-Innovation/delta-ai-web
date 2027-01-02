@@ -13,6 +13,7 @@ deliverables:
 idealFor:
   - Salons, shops and coaching centres that depend on local customers
   - Businesses with a website that gets too few enquiries
+pricing: After a free call, we fix the monthly price in writing. The ad budget is separate, and you pay it directly to Google or Meta.
 seo:
   title: Digital Marketing Services for Small Businesses in India
   description: SEO, Google Ads, Facebook and Instagram ads, social media and WhatsApp marketing for Indian small businesses. Your own ad accounts, clear monthly reports.
