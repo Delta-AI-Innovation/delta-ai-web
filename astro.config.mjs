@@ -44,7 +44,9 @@ export default defineConfig({
         'upgrade-insecure-requests',
       ],
       scriptDirective: {
-        resources: ["'self'", 'https://challenges.cloudflare.com'],
+        // Turnstile, and the Web Analytics script Cloudflare adds to live pages.
+        // Host only: that script's address ends in a version that changes.
+        resources: ["'self'", 'https://challenges.cloudflare.com', 'https://static.cloudflareinsights.com'],
       },
     },
   },

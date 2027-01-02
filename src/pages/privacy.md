@@ -3,7 +3,7 @@ layout: '@/layouts/TextPage.astro'
 title: Privacy policy
 description: How Delta AI collects, uses and protects the personal data you share through this website.
 path: /privacy
-updated: 18 October 2026
+updated: 2 January 2027
 ---
 
 This policy explains what personal data Delta AI Innovation ("we") collects through this website and how we handle it, in line with India's Digital Personal Data Protection Act, 2023.
@@ -14,6 +14,7 @@ This policy explains what personal data Delta AI Innovation ("we") collects thro
 - **Website chat:** the questions you type are sent to our AI assistant to answer them. We don't store them unless you choose to share them with our team.
 - **WhatsApp:** if you message our WhatsApp number, our AI assistant reads your messages to reply, and we keep your number, name and the chat so our team can follow up.
 - **Security data:** a one-way, salted hash of your IP address and your country, used only to block spam and abuse. We do not store your raw IP address.
+- **Visit statistics:** Cloudflare Web Analytics counts page views and measures how fast pages load. It uses no cookies and does not store your IP address.
 - **No tracking cookies:** this website does not use advertising or analytics cookies.
 
 ## Why we use it
