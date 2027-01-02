@@ -150,10 +150,12 @@ Found a vulnerability? Please read **[SECURITY.md](SECURITY.md)** and report it 
 
 <br>
 
-<a href="https://github.com/Delta-AI-Innovation"><picture>
+<a href="https://github.com/Delta-AI-Innovation">
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/strip-dark.svg">
   <img src=".github/assets/strip-light.svg" width="100%" alt="Part of Delta AI Innovation">
-</picture></a>
+</picture>
+</a>
 
 <div align="center">
 <br />
