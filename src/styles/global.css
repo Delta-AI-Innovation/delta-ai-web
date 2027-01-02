@@ -2,6 +2,64 @@
 @import '@fontsource-variable/geist-mono';
 @import '@fontsource/instrument-serif/400-italic.css';
 
+/* ---------- Stand-in fonts ----------
+   Until the web fonts arrive, text shows in a font the device already has: Arial and
+   Times on computers and iPhones, Roboto and Noto Serif on Android. These are scaled to
+   the width of our fonts (measured on this site's own text), so lines don't re-wrap and
+   the page doesn't jump when the web fonts take over. */
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 101.7%;
+  ascent-override: 98.8%;
+  descent-override: 29.0%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Geist Fallback';
+  font-weight: 600 900;
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 99%;
+  ascent-override: 101.5%;
+  descent-override: 29.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Geist Fallback Android';
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 103%;
+  ascent-override: 97.6%;
+  descent-override: 28.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Geist Fallback Android';
+  font-weight: 600 900;
+  src: local('Roboto Bold'), local('Roboto-Bold'), local('Roboto');
+  size-adjust: 106%;
+  ascent-override: 94.8%;
+  descent-override: 27.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  font-style: italic;
+  src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT');
+  size-adjust: 88.4%;
+  ascent-override: 112.0%;
+  descent-override: 35.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Instrument Serif Fallback Android';
+  font-style: italic;
+  src: local('Noto Serif Italic'), local('NotoSerif-Italic');
+  size-adjust: 76.7%;
+  ascent-override: 129.1%;
+  descent-override: 40.4%;
+  line-gap-override: 0%;
+}
+
 /* ---------- Design tokens ---------- */
 :root {
   color-scheme: dark;
@@ -36,8 +94,8 @@
   /* Soft two-layer elevation so glass cards sit above the canvas instead of reading flat. */
   --elevation: 0 1px 2px rgba(var(--shadow-rgb), 0.5), 0 24px 56px -20px rgba(var(--shadow-rgb), 0.72);
 
-  --font-sans: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Geist Variable', 'Geist Fallback', 'Geist Fallback Android', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', 'Instrument Serif Fallback', 'Instrument Serif Fallback Android', Georgia, serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --r-sm: 12px;

@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.css';
+import textFont from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 import Seo, { type SeoProps } from '@/components/Seo.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
@@ -30,6 +31,8 @@ const seo = Astro.props;
       })();
     </script>
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    {/* Loaded early, so most visitors never see the stand-in font (see global.css). */}
+    <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
