@@ -20,4 +20,6 @@ solutions:
     text: Daily visits, revenue and staff performance on one screen, on your phone.
 services: [booking-queue-saas, ai-automation, payment-integrations, digital-marketing]
 work: salon-token
+seo:
+  title: Salon Booking & Live Token Queue Software
 ---
